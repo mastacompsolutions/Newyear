@@ -5,12 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A Little Moment for You | 2027</title>
-<meta name="description" content="As 2027 begins, here's a little something to make you smile.">
+<title>Cheers to 2027 | MastaComp Solutions</title>
+<meta name="description" content="A new year. A fresh chapter. And a message just for you.">
 <meta name="robots" content="noindex,nofollow">
 
-<meta property="og:title" content="A Little Moment for You ✨">
-<meta property="og:description" content="A new year. New memories. A little message, made just for you.">
+<meta property="og:title" content="Cheers to 2027 🥂">
+<meta property="og:description" content="A new year. A fresh chapter. And a message just for you.">
 <meta property="og:image" content="https://private.mastacompsolutions.co.ke/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,12 +18,14 @@
 <meta property="og:url" content="https://private.mastacompsolutions.co.ke/">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A Little Moment for You ✨">
-<meta name="twitter:description" content="A new year. New memories. A little message, made just for you.">
+<meta name="twitter:title" content="Cheers to 2027 🥂">
+<meta name="twitter:description" content="A new year. A fresh chapter. And a message just for you.">
 <meta name="twitter:image" content="https://private.mastacompsolutions.co.ke/share-card.png">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -48,11 +50,20 @@ body {
   box-shadow: 0 15px 50px #0005;
 }
 
-.symbol { font-size: 35px; }
+.symbol {
+  font-size: 35px;
+}
 
 h1 {
   font-size: 29px;
   margin: 13px 0;
+}
+
+.recipient-name {
+  color: #e6d5b7;
+  font-size: 27px;
+  margin: 18px 0;
+  font-weight: normal;
 }
 
 .subtitle {
@@ -85,9 +96,13 @@ button {
   cursor: pointer;
 }
 
-button.secondary { background: #fffaf2; }
+button.secondary {
+  background: #fffaf2;
+}
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 .photo {
   display: block;
@@ -114,10 +129,8 @@ button.secondary { background: #fffaf2; }
   font-size: 17px;
 }
 
-.small {
-  font: 12px Arial, sans-serif;
-  color: #d7c9ad;
-  margin-top: 22px;
+.error {
+  color: #ffd0c7;
 }
 
 .result {
@@ -126,8 +139,6 @@ button.secondary { background: #fffaf2; }
   margin-top: 15px;
   line-height: 1.6;
 }
-
-.error { color: #ffd0c7; }
 
 .footer {
   margin-top: 28px;
@@ -138,29 +149,41 @@ button.secondary { background: #fffaf2; }
 </head>
 
 <body>
+
 <main class="card">
 
-<div class="symbol">✨ 🎉 ❤️</div>
+<div class="symbol">🥂 ✨</div>
 
-<h1 id="heading">A Little Moment for You</h1>
+<h1 id="heading">Cheers to 2027</h1>
 
 <p class="subtitle" id="intro">
-As 2027 begins, here's a little something to make you smile.
+A new year. A fresh chapter. And a message just for you.
 </p>
 
 <!-- CREATOR LOGIN -->
 
 <section id="creatorLogin" class="hidden">
-  <input id="accessKey" type="password" placeholder="Creator access key">
+
+  <input
+    id="accessKey"
+    type="password"
+    placeholder="Creator access key"
+  >
+
   <button onclick="unlockCreator()">Continue</button>
+
   <p id="loginError" class="error"></p>
+
 </section>
 
 <!-- CREATOR PAGE -->
 
 <section id="creator" class="hidden">
 
-  <input id="recipient" placeholder="Recipient's name">
+  <input
+    id="recipient"
+    placeholder="Recipient's name"
+  >
 
   <select id="category" onchange="updateMessageChoices()">
     <option value="love">My Love ❤️</option>
@@ -180,17 +203,28 @@ As 2027 begins, here's a little something to make you smile.
     placeholder="Photo filename (e.g. jane.png)"
   >
 
-  <input id="sender" placeholder="Your name (optional)">
+  <input
+    id="sender"
+    placeholder="Your name (optional)"
+  >
 
   <button onclick="createLink()">Create Surprise Link</button>
 
   <div id="result" class="result"></div>
 
-  <button id="copy" class="secondary hidden" onclick="copyLink()">
+  <button
+    id="copy"
+    class="secondary hidden"
+    onclick="copyLink()"
+  >
     Copy Link
   </button>
 
-  <button id="whatsapp" class="hidden" onclick="shareWhatsApp()">
+  <button
+    id="whatsapp"
+    class="hidden"
+    onclick="shareWhatsApp()"
+  >
     Share on WhatsApp
   </button>
 
@@ -200,26 +234,29 @@ As 2027 begins, here's a little something to make you smile.
 
 <section id="recipientView" class="hidden">
 
-  <p class="subtitle" id="greeting"></p>
+  <h2 class="recipient-name" id="recipientHeading"></h2>
 
   <img
     class="photo"
     id="recipientPhoto"
     src="christmas.png"
-    alt="A special New Year memory"
+    alt="A special memory"
   >
 
   <p class="subtitle">
-    A new year. New memories. A little message, made just for you.
+    A new year. A fresh chapter. And a message just for you.
   </p>
 
   <button id="reveal" onclick="revealMessage()">
-    Open Your Surprise ❤️
+    Open Your Message ❤️
   </button>
 
   <div id="messageArea" class="hidden">
+
     <div class="message" id="message"></div>
+
     <p class="signature" id="signature"></p>
+
   </div>
 
 </section>
@@ -227,14 +264,16 @@ As 2027 begins, here's a little something to make you smile.
 <!-- INVALID LINK -->
 
 <section id="invalidView" class="hidden">
+
   <p class="subtitle">
     This surprise link is unavailable.
     Please check that you have the correct link.
   </p>
+
 </section>
 
 <div class="footer">
-  A little joy, shared by MastaComp Solutions.
+  MastaComp Solutions
 </div>
 
 </main>
@@ -245,7 +284,8 @@ As 2027 begins, here's a little something to make you smile.
    1. CREATOR SETTINGS
 ===================================== */
 
-// Basic front-end access gate, not secure authentication.
+// This is a basic front-end access gate,
+// not secure authentication.
 
 const CREATOR_KEY = "mash..";
 
@@ -466,16 +506,17 @@ const hasValidLink =
 
 if (hasValidLink) {
 
-  document.getElementById("recipientView").classList.remove("hidden");
+  document.getElementById("recipientView")
+    .classList.remove("hidden");
 
   document.getElementById("heading").textContent =
-    "A Little Moment for You ✨";
+    "Cheers to 2027 🥂";
 
   document.getElementById("intro").textContent =
-    "As 2027 begins, here's a little something to make you smile.";
+    "A new year. A fresh chapter. And a message just for you.";
 
-  document.getElementById("greeting").textContent =
-    "Dear " + recipientName + ",";
+  document.getElementById("recipientHeading").textContent =
+    recipientName + " ❤️";
 
   const photoElement =
     document.getElementById("recipientPhoto");
@@ -490,11 +531,13 @@ if (hasValidLink) {
 
 } else if (window.location.search) {
 
-  document.getElementById("invalidView").classList.remove("hidden");
+  document.getElementById("invalidView")
+    .classList.remove("hidden");
 
 } else {
 
-  document.getElementById("creatorLogin").classList.remove("hidden");
+  document.getElementById("creatorLogin")
+    .classList.remove("hidden");
 
 }
 
@@ -515,14 +558,17 @@ function unlockCreator() {
     return;
   }
 
-  document.getElementById("creatorLogin").classList.add("hidden");
-  document.getElementById("creator").classList.remove("hidden");
+  document.getElementById("creatorLogin")
+    .classList.add("hidden");
+
+  document.getElementById("creator")
+    .classList.remove("hidden");
 
   document.getElementById("heading").textContent =
-    "Create a Little Moment ❤️";
+    "Create a 2027 Surprise ❤️";
 
   document.getElementById("intro").textContent =
-    "Send someone a little joy as we welcome 2027.";
+    "Create a personal New Year message for someone special.";
 
 }
 
@@ -633,8 +679,11 @@ function createLink() {
   document.getElementById("result").textContent =
     generatedLink;
 
-  document.getElementById("copy").classList.remove("hidden");
-  document.getElementById("whatsapp").classList.remove("hidden");
+  document.getElementById("copy")
+    .classList.remove("hidden");
+
+  document.getElementById("whatsapp")
+    .classList.remove("hidden");
 
 }
 
@@ -664,9 +713,11 @@ function shareWhatsApp() {
 
   if (!generatedLink) return;
 
+  const name =
+    document.getElementById("recipient").value.trim();
+
   const text =
-    "I've got a little moment to share with you as we welcome 2027. ✨❤️\n\nOpen yours here:\n" +
-    generatedLink;
+    `Hey ${name} ❤️ I made something for you. Tap the link 😊\n\n${generatedLink}`;
 
   window.open(
     "https://wa.me/?text=" + encodeURIComponent(text),
@@ -684,17 +735,20 @@ function revealMessage() {
   if (!hasValidLink) return;
 
   document.getElementById("message").textContent =
-    messages[category][messageNumber] + "\n\n" + recipientName + "! 🎉";
+    messages[category][messageNumber];
 
   document.getElementById("signature").textContent =
     "With love, " + (senderName || "Patrick") + " ❤️";
 
-  document.getElementById("messageArea").classList.remove("hidden");
+  document.getElementById("messageArea")
+    .classList.remove("hidden");
 
-  document.getElementById("reveal").classList.add("hidden");
+  document.getElementById("reveal")
+    .classList.add("hidden");
 
 }
 
 </script>
+
 </body>
 </html>
